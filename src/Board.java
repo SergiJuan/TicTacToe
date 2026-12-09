@@ -51,7 +51,7 @@ public class Board {
         if (playCount <= 9) {
             playCount++;
         } else {
-            return State.DRAFT;
+            return State.DRAW;
         }
 
         int acumPlayer1 = 0;

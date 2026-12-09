@@ -27,7 +27,7 @@ public class Main {
         }
 
         System.out.println();
-        if (state == State.DRAFT) {
+        if (state == State.DRAW) {
             System.out.println("Ningun ganador! Empate");
         } else {
             System.out.println("El ganador es: " + (state == State.PLAYER1 ? player1.getName() : player2.getName()));

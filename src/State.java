@@ -1,6 +1,6 @@
 public enum State {
     INPROGRES,
-    DRAFT,
+    DRAW,
     PLAYER1,
     PLAYER2
 }
