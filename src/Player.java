@@ -4,6 +4,9 @@ public class Player {
     private String name = "Jugador";
     private int id;
 
+    public static final String PLAYER1_SYMBOL = "X";
+    public static final String PLAYER2_SYMBOL = "O";
+
     private static int playerCount = 0;
 
     public Player() {
@@ -49,5 +52,9 @@ public class Player {
 
     public int getId() {
         return id;
+    }
+
+    public String getSymbol() {
+        return (getId()==1 ? "X" : "O");
     }
 }

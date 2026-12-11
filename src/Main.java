@@ -1,15 +1,33 @@
 import java.util.Scanner;
 
 public class Main {
+
+    static Player player1;
+    static Player player2;
+
     public static void main(String[] args) {
         Board board = new Board();
         Scanner input = new Scanner(System.in);
 
-        System.out.print("Introduce el nombre del primer jugador: ");
-        Player player1 = new Player(input.next());
+        System.out.println("""
+                ¿Como vas a jugar?
+                
+                [1] Solo contra una IA
+                [2] Yo contra un humano
+                """);
 
-        System.out.print("Introduce el nombre del segundo jugador: ");
-        Player player2 = new Player(input.next());
+        int seleccion;
+        do {
+            System.out.print("Escribe tu selección (1/2): ");
+            seleccion = input.nextInt();
+        } while (!(seleccion == 1 || seleccion == 2));
+
+
+        if (seleccion == 2) {
+            requestTwoPlayers(input);
+        } else {
+            requestModeAI(input);
+        }
 
 
         State state = State.INPROGRES;
@@ -35,5 +53,20 @@ public class Main {
         board.showBoard();
 
 
+    }
+
+    private static void requestTwoPlayers(Scanner input) {
+        System.out.print("Introduce el nombre del primer jugador: ");
+        player1 = new Player(input.next());
+
+        System.out.print("Introduce el nombre del segundo jugador: ");
+        player2 = new Player(input.next());
+    }
+
+    private static void requestModeAI(Scanner input) {
+        System.out.print("Introduce tu nombre: ");
+        player1 = new Player(input.next());
+
+        player2 = new PlayerAI();
     }
 }
